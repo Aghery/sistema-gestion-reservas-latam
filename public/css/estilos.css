@@ -1,0 +1,182 @@
+/* Diseño general - Sistema de cambio de vuelos LATAM */
+:root {
+    --azul: #142b4a;
+    --azul-2: #203f68;
+    --celeste: #eaf2fb;
+    --fondo: #f3f6fa;
+    --texto: #263445;
+    --borde: #d9e1eb;
+    --blanco: #fff;
+    --verde: #16845b;
+    --rojo: #b43b45;
+    --sombra: 0 8px 24px rgba(20, 43, 74, .08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    max-width: 1080px;
+    margin: 36px auto;
+    padding: 0 22px 36px;
+    color: var(--texto);
+    background: var(--fondo);
+    font: 15px/1.55 "Segoe UI", Arial, sans-serif;
+}
+
+h1 {
+    margin: 0 0 22px;
+    padding: 23px 26px;
+    color: var(--blanco);
+    background: linear-gradient(120deg, var(--azul), var(--azul-2));
+    border-radius: 13px;
+    box-shadow: var(--sombra);
+    font-size: clamp(23px, 3vw, 30px);
+    letter-spacing: .2px;
+}
+
+h2 {
+    margin: 27px 0 12px;
+    padding-bottom: 8px;
+    color: var(--azul);
+    border-bottom: 2px solid #dce6f1;
+    font-size: 21px;
+}
+
+h3 {
+    margin: 23px 0 10px;
+    color: var(--azul-2);
+    font-size: 17px;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 20px;
+    padding: 17px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 11px;
+    box-shadow: var(--sombra);
+}
+
+input, select {
+    min-height: 39px;
+    max-width: 100%;
+    padding: 8px 11px;
+    color: var(--texto);
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font: inherit;
+}
+
+input:focus, select:focus {
+    outline: 3px solid rgba(52, 120, 190, .16);
+    border-color: #3978b8;
+}
+
+button {
+    min-height: 39px;
+    padding: 8px 15px;
+    color: #fff;
+    background: var(--azul-2);
+    border: 0;
+    border-radius: 7px;
+    font: 600 14px "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+    transition: background .15s ease, transform .15s ease;
+}
+
+button:hover { background: #2d5687; }
+button:active { transform: translateY(1px); }
+
+/* Acciones de revisión */
+button[name="a"][value="confirmar"] { background: var(--verde); }
+button[name="a"][value="confirmar"]:hover { background: #116b49; }
+button[name="a"][value="devolver"] { background: var(--rojo); }
+button[name="a"][value="devolver"]:hover { background: #96303a; }
+
+/* Navegación superior */
+form a, a {
+    color: #2365a0;
+    font-weight: 600;
+    text-decoration: none;
+}
+form a {
+    display: inline-block;
+    padding: 7px 10px;
+    background: var(--celeste);
+    border-radius: 6px;
+}
+a:hover { text-decoration: underline; }
+
+/* Tablas de vuelos, detalles e historial */
+table {
+    width: 100%;
+    margin: 12px 0 22px;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 9px;
+    background: var(--blanco);
+    box-shadow: var(--sombra);
+    font-size: 14px;
+}
+
+th, td {
+    padding: 11px 13px;
+    border-right: 1px solid #e5eaf0;
+    border-bottom: 1px solid #e5eaf0;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    color: #fff;
+    background: var(--azul-2);
+    font-weight: 600;
+}
+
+tr:last-child td { border-bottom: 0; }
+th:last-child, td:last-child { border-right: 0; }
+tr:nth-child(even) td { background: #f8fafd; }
+
+/* Listado de solicitudes */
+ul {
+    margin: 10px 0 20px;
+    padding: 0;
+    list-style: none;
+}
+
+li {
+    margin: 7px 0;
+    padding: 12px 15px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-left: 4px solid #4c83b8;
+    border-radius: 7px;
+}
+
+.m {
+    margin: 14px 0;
+    padding: 12px 15px;
+    color: #76520a;
+    background: #fff5d9;
+    border: 1px solid #f0d88f;
+    border-left: 4px solid #d49b21;
+    border-radius: 8px;
+}
+
+p { overflow-wrap: anywhere; }
+
+@media (max-width: 680px) {
+    body { margin: 16px auto; padding: 0 12px 25px; }
+    h1 { padding: 18px; }
+    form { align-items: stretch; flex-direction: column; }
+    form input, form select, form button { width: 100%; }
+    table { display: block; overflow-x: auto; white-space: nowrap; }
+    th, td { padding: 9px 10px; }
+}

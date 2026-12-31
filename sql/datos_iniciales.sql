@@ -1,0 +1,10 @@
+USE latam_caso01;
+INSERT INTO sede VALUES(1,'Centro'),(2,'Sur');
+INSERT INTO usuario VALUES(1,'oper1','','operador',1),(2,'sup1','','supervisor',1),(3,'sup2','','supervisor',1),(4,'supsur','','supervisor',2),(5,'audit1','','auditor',1),(6,'auditsur','','auditor',2);
+INSERT INTO vuelo VALUES(1,'V1','LIM-CUZ',180,4),(2,'V2','LIM-CUZ',215,2);
+INSERT INTO reserva VALUES(7,'R7',1);
+INSERT INTO pasajero VALUES(1,'Ana',7),(2,'Luis',7);
+INSERT INTO solicitud VALUES(101,1,7,1,'revision',1);
+INSERT INTO version_solicitud VALUES(101,1,2);
+INSERT INTO traslado VALUES(101,1,1,1,2,35),(101,1,2,1,2,35);
+INSERT INTO historial(solicitud_id,version,usuario_id,accion) VALUES(101,1,1,'enviada');

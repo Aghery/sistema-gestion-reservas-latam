@@ -1,0 +1,14 @@
+DROP DATABASE IF EXISTS latam_caso01;
+CREATE DATABASE latam_caso01 CHARACTER SET utf8mb4;
+USE latam_caso01;
+CREATE TABLE sede(id INT PRIMARY KEY,nombre VARCHAR(30) NOT NULL UNIQUE) ENGINE=InnoDB;
+CREATE TABLE usuario(id INT PRIMARY KEY,cuenta VARCHAR(30) NOT NULL UNIQUE,clave VARCHAR(255) NOT NULL,rol ENUM('operador','supervisor','auditor') NOT NULL,sede_id INT NOT NULL,FOREIGN KEY(sede_id) REFERENCES sede(id)) ENGINE=InnoDB;
+CREATE TABLE vuelo(id INT PRIMARY KEY,codigo VARCHAR(10) UNIQUE,ruta VARCHAR(20) NOT NULL,tarifa DECIMAL(8,2) NOT NULL,libres INT NOT NULL CHECK(libres>=0)) ENGINE=InnoDB;
+CREATE TABLE reserva(id INT PRIMARY KEY,codigo VARCHAR(10) UNIQUE,vuelo_id INT NOT NULL,FOREIGN KEY(vuelo_id) REFERENCES vuelo(id)) ENGINE=InnoDB;
+CREATE TABLE pasajero(id INT PRIMARY KEY,nombre VARCHAR(60) NOT NULL,reserva_id INT NOT NULL,FOREIGN KEY(reserva_id) REFERENCES reserva(id)) ENGINE=InnoDB;
+CREATE TABLE solicitud(id INT AUTO_INCREMENT PRIMARY KEY,sede_id INT NOT NULL,reserva_id INT NOT NULL,autor_id INT NOT NULL,estado ENUM('borrador','revision','devuelta','confirmada') NOT NULL,version INT NOT NULL,FOREIGN KEY(sede_id) REFERENCES sede(id),FOREIGN KEY(reserva_id) REFERENCES reserva(id),FOREIGN KEY(autor_id) REFERENCES usuario(id)) ENGINE=InnoDB;
+CREATE TABLE version_solicitud(solicitud_id INT,numero INT,destino_id INT NOT NULL,PRIMARY KEY(solicitud_id,numero),FOREIGN KEY(solicitud_id) REFERENCES solicitud(id),FOREIGN KEY(destino_id) REFERENCES vuelo(id)) ENGINE=InnoDB;
+CREATE TABLE traslado(solicitud_id INT,version INT,pasajero_id INT,origen_id INT NOT NULL,destino_id INT NOT NULL,cargo DECIMAL(8,2) NOT NULL,PRIMARY KEY(solicitud_id,version,pasajero_id),FOREIGN KEY(solicitud_id,version) REFERENCES version_solicitud(solicitud_id,numero),FOREIGN KEY(pasajero_id) REFERENCES pasajero(id),FOREIGN KEY(origen_id) REFERENCES vuelo(id),FOREIGN KEY(destino_id) REFERENCES vuelo(id)) ENGINE=InnoDB;
+CREATE TABLE decision(solicitud_id INT,version INT,usuario_id INT NOT NULL,resultado ENUM('confirmada','devuelta') NOT NULL,motivo VARCHAR(200),pasajeros INT,total DECIMAL(9,2),libres_origen INT,libres_destino INT,fecha DATETIME DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(solicitud_id,version),FOREIGN KEY(usuario_id) REFERENCES usuario(id),FOREIGN KEY(solicitud_id,version) REFERENCES version_solicitud(solicitud_id,numero)) ENGINE=InnoDB;
+CREATE TABLE historial(id INT AUTO_INCREMENT PRIMARY KEY,solicitud_id INT NOT NULL,version INT,usuario_id INT NOT NULL,accion VARCHAR(20),fecha DATETIME DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(solicitud_id) REFERENCES solicitud(id),FOREIGN KEY(usuario_id) REFERENCES usuario(id)) ENGINE=InnoDB;
+CREATE TABLE idempotencia(usuario_id INT,clave VARCHAR(64),huella CHAR(64),comprobante TEXT,PRIMARY KEY(usuario_id,clave),FOREIGN KEY(usuario_id) REFERENCES usuario(id)) ENGINE=InnoDB;
